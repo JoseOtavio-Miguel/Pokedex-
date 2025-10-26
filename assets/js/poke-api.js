@@ -70,6 +70,11 @@ pokeApi.getPokemonDetail = (pokemon) => {
             detailPokemon.weight = pokeStats.weight;
             detailPokemon.abilities = pokeStats.abilities;
 
+            // Get Evolutions
+            const evolutionData = await pokeApi.getPokemonEvolution(detailPokemon);
+            detailPokemon.evolutions = evolutionData;
+
+
             return detailPokemon;
         })
 }
@@ -120,6 +125,45 @@ pokeApi.getPokemonStats = (pokemon) => {
                 abilities: data.abilities.map(a => a.ability.name)
             }
         })
+}
+
+
+pokeApi.getPokemonEvolution = async (pokemon) => {
+    // Buscar os dados da espécie
+    const speciesUrl = `https://pokeapi.co/api/v2/pokemon-species/${pokemon.name}`;
+    const speciesResponse = await fetch(speciesUrl);
+    const speciesData = await speciesResponse.json();
+
+    // Buscar a cadeia de evolução
+    const ecolutionChainUrl = speciesData.evolution_chain.url;
+    const evolutionResponse = await fetch(ecolutionChainUrl);
+    const evolutionData = await evolutionResponse.json();
+
+    // Extrai os nomes da cadeia
+    const evolutions = [];
+    let current = evolutionData.chain;
+
+    // Preenche a lista de evoluções
+    do {
+        evolutions.push(current.species.name);
+        current = current.evolves_to[0];
+    } while (current);
+
+    // Busca as  imagens de cada forma evolutiva
+    const detailedEvolutions = await Promise.all(
+        evolutions.map(async (name) => {
+        const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${name}`);
+        const data = await res.json();
+        return {
+            num: data.id,
+            name: data.name,
+            type: data.types[0].type.name,
+            photo: data.sprites.other['official-artwork'].front_default
+        };
+        })
+    );
+
+    return detailedEvolutions;
 }
 
 

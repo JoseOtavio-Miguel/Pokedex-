@@ -20,10 +20,36 @@
     }
 }
 
+
 @media screen and (min-width: 992px) {
+    .pokedex-container {
+        flex-direction: row; /* lado a lado */
+        align-items: flex-start;
+        justify-content: center;
+    }
+
+    .pokedex-container > section:first-child {
+        flex: 2;
+    }
+
+    .pokedex-container > section:last-child {
+        padding-top: 65px;
+        flex: 1.2;
+    }
+
+    #pokemonDetails {
+        position: sticky;
+        top: 1rem;
+        align-self: flex-start;
+    }
+
     .pokemons {
         grid-template-columns: 1fr 1fr;
-        width: 32rem;
+        width: auto;
+    }
+
+    .PokedexBackground {
+        max-width: 450px;
     }
 }
 
@@ -49,7 +75,6 @@
 
 
 /* Pokemon List Component */
-
 .pokemon-list {
     list-style: none;
     padding: 0;
@@ -61,7 +86,6 @@
 }
 
 /* Pokemon List Item Component */
-
 .pokemon {
     margin: .5rem;
     padding: .6rem;
