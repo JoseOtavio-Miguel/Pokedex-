@@ -25,77 +25,98 @@ const maxRecords = 248;
 
 
 
-function showPokemonDetails(pokemon) {
-    const detailsContainer = document.getElementById('pokemonDetails');
-    detailsContainer.innerHTML = `
-        <div class="PokemonShowDetail">
-            <li class="pokemon-detail ${pokemon.type}">
-                <h2>${pokemon.name}</h2>
-                <span class="number">#00${pokemon.num}</span>
-                <div class="detail">
-                    <ol class="types">
-                        ${pokemon.types.map(type => `<li class="type ${type}">${type}</li>`).join('')}
-                    </ol>
-                    <img class="pokemonImageDetail" src="${pokemon.photo}" alt="${pokemon.name}">
-                </div>
+    function showPokemonDetails(pokemon) {
+        const detailsContainer = document.getElementById('pokemonDetails');
+        detailsContainer.innerHTML = `
+            <div class="PokemonShowDetail">
+                <li class="pokemon-detail ${pokemon.type}">
+                    <h2>${pokemon.name}</h2>
+                    <span class="number">#00${pokemon.num}</span>
+                    <div class="detail">
+                        <ol class="types">
+                            ${pokemon.types.map(type => `<li class="type ${type}">${type}</li>`).join('')}
+                        </ol>
+                        <img class="pokemonImageDetail" src="${pokemon.photo}" alt="${pokemon.name}">
+                    </div>
 
-                <div class="extra-info">
-                    <div class="tabs">
-                        <div class="tab-buttons">
-                            <button class="tab-btn active" data-tab="about">About</button>
-                            <button class="tab-btn" data-tab="stats">Base Stats</button>
-                            <button class="tab-btn" data-tab="evolution">Evolution</button>
-                            <button class="tab-btn" data-tab="moves">Moves</button>
-                        </div>
-                        <div class="tab-content active" id="about">
-                            <dl>
-                            <div class="info-item">
-                                    <dt>Species</dt>
-                                    <dd>${pokemon.type || 'Unknown'}</dd>
-                                </div>
+                    <div class="extra-info">
+                        <div class="tabs">
+                            <div class="tab-buttons">
+                                <button class="tab-btn active" data-tab="about">About</button>
+                                <button class="tab-btn" data-tab="stats">Base Stats</button>
+                                <button class="tab-btn" data-tab="evolution">Evolution</button>
+                                <button class="tab-btn" data-tab="moves">Moves</button>
+                            </div>
+
+                            <div class="tab-content active" id="about">
+                                <dl>
                                 <div class="info-item">
-                                    <dt>Gender</dt>
-                                    <dd>${pokemon.gender || 'Unknown'}</dd>
-                                </div>
-                                <div class="info-item">
-                                    <dt>Height</dt>
-                                    <dd>${(pokemon.height * 3.28084).toFixed(2)} ft (${(pokemon.height * 100).toFixed(2)} cm)</dd>
-                                </div>
-                                <div class="info-item">
-                                    <dt>Weight</dt>
-                                    <dd>${pokemon.weight || '?'} kg (${(pokemon.weight * 2.20462).toFixed(2)} lbs)</dd>
-                                </div>
-                                <h3>Breeding</h3>
-                                <div class="info-item">
-                                    <dt>Abilities</dt>
-                                    <dd>${pokemon.abilities?.join(', ') || 'Unknown'}</dd>
-                                </div>
-                                <div class="info-item">
-                                    <dt>Egg Groups</dt>
-                                    <dd>${pokemon.egg_groups?.join(', ') || 'Unknown'}</dd>
-                                </div>
-                            </dl>
-                        </div>
-                        <div class="tab-content" id="stats">
-                            <h3>Base Stats</h3>
-                            <div class="stats-list">
-                                ${pokemon.stats.map(stat => `
-                                    <div class="stat-item">
-                                        <span class="stat-name">${stat.stat.name.toUpperCase()}</span>
-                                        <div class="stat-bar">
-                                            <div class="fill" style="width: ${stat.base_stat / 2}%"></div>
-                                        </div>
-                                        <span class="stat-value">${stat.base_stat}</span>
+                                        <dt>Species</dt>
+                                        <dd>${pokemon.type || 'Unknown'}</dd>
                                     </div>
-                                `).join('')}
+                                    <div class="info-item">
+                                        <dt>Gender</dt>
+                                        <dd>${pokemon.gender || 'Unknown'}</dd>
+                                    </div>
+                                    <div class="info-item">
+                                        <dt>Height</dt>
+                                        <dd>${(pokemon.height * 3.28084).toFixed(2)} ft (${(pokemon.height * 100).toFixed(2)} cm)</dd>
+                                    </div>
+                                    <div class="info-item">
+                                        <dt>Weight</dt>
+                                        <dd>${pokemon.weight || '?'} kg (${(pokemon.weight * 2.20462).toFixed(2)} lbs)</dd>
+                                    </div>
+                                    <h3>Breeding</h3>
+                                    <div class="info-item">
+                                        <dt>Abilities</dt>
+                                        <dd>${pokemon.abilities?.join(', ') || 'Unknown'}</dd>
+                                    </div>
+                                    <div class="info-item">
+                                        <dt>Egg Groups</dt>
+                                        <dd>${pokemon.egg_groups?.join(', ') || 'Unknown'}</dd>
+                                    </div>
+                                </dl>
+                            </div>
+
+                            <div class="tab-content" id="stats">
+                                <h3>Base Stats</h3>
+                                <div class="stats-list">
+                                    ${pokemon.stats.map(stat => `
+                                        <div class="stat-item">
+                                            <span class="stat-name">${stat.stat.name.toUpperCase()}</span>
+                                            <div class="stat-bar">
+                                                <div class="fill" style="width: ${stat.base_stat / 2}%"></div>
+                                            </div>
+                                            <span class="stat-value">${stat.base_stat}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <div class="tab-content" id="evolution">
+                                <h3>Evolution</h3>
+                                <div class="evolution-chain">
+                                    ${pokemon.evolutions && pokemon.evolutions.length > 0 
+                                    ? pokemon.evolutions.map(evo => `
+                                        <div class="evolution-item">
+                                            <ul>
+                                                <li class="pokemon ${evo.type}">
+                                                <span class="number">#00${evo.num}</span>
+                                                <span class="name">${evo.name}</span>
+                                                <img src="${evo.photo}" alt="${evo.name}" class="evolution-image">
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    `).join('') 
+                                    : '<p>No evolution data available.</p>'}
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-            </li>
-        </div>
-    `;
-}
+                </li>
+            </div>
+        `;
+    }
 
 
 document.addEventListener("click", e => {
